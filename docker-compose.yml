@@ -1,0 +1,18 @@
+# Demo-only credentials. Replace every secret below before any real deployment.
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_Passw0rd"
+    ports: ["1433:1433"]
+  api:
+    build: .
+    depends_on: [db]
+    environment:
+      ConnectionStrings__Default: "Server=db,1433;Database=TaskFlow;User Id=sa;Password=Your_strong_Passw0rd;TrustServerCertificate=True"
+      Jwt__Secret: "demo-only-change-me-demo-only-change-me-123"
+      Seed__AdminEmail: "admin@example.com"
+      Seed__AdminPassword: "Admin_demo_pass_123"
+    ports: ["8080:8080"]
+    restart: on-failure
